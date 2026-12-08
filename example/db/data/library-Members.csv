@@ -1,0 +1,4 @@
+ID;name;email;maxLoans
+a0000000-0000-4000-8000-000000000001;Ada Lovelace;ada@example.org;2
+a0000000-0000-4000-8000-000000000002;Alan Turing;alan@example.org;3
+a0000000-0000-4000-8000-000000000003;Grace Hopper;grace@example.org;1

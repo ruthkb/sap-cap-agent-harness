@@ -1,0 +1,51 @@
+{
+  "name": "lending-library",
+  "version": "1.0.0",
+  "description": "Example SAP CAP (Node.js) + SAPUI5 freestyle app built with sap-cap-agent-harness.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "watch": "cds watch",
+    "start": "cds-serve",
+    "check:model": "node -e \"require('@sap/cds').load('*').then(() => console.log('CDS model compiles'))\"",
+    "lint:cds": "eslint . --max-warnings 0",
+    "lint:ui5": "cd app/loans && ui5lint",
+    "lint": "npm run lint:cds && npm run lint:ui5",
+    "test": "jest --silent",
+    "test:ui": "ui5-test-runner --cwd app/loans --ci --no-npm-install --no-coverage --no-screenshot --report-dir ../../.ui5-test-report",
+    "gates": "npm run check:model && npm run lint && npm test && npm run test:ui"
+  },
+  "dependencies": {
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1",
+    "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10",
+    "@sap/eslint-plugin-cds": "^4",
+    "@ui5/linter": "^1",
+    "eslint": "^10",
+    "jest": "^30",
+    "puppeteer": "^24.43.1",
+    "ui5-test-runner": "^5"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      }
+    }
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "<rootDir>/test/**/*.test.js"
+    ]
+  }
+}

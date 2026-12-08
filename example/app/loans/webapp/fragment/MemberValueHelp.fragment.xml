@@ -1,0 +1,18 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<SelectDialog
+		id="memberValueHelp"
+		title="{i18n>selectMember}"
+		search=".onValueHelpSearch"
+		confirm=".onMemberSelected"
+		items="{
+			path: '/Members',
+			parameters: { $select: 'ID,name,email' },
+			sorter: { path: 'name' }
+		}">
+		<StandardListItem
+			id="memberValueHelpItem"
+			title="{name}"
+			description="{email}"
+			type="Active"/>
+	</SelectDialog>
+</core:FragmentDefinition>

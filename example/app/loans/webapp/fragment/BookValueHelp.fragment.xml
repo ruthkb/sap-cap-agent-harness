@@ -1,0 +1,21 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<SelectDialog
+		id="bookValueHelp"
+		title="{i18n>selectBook}"
+		search=".onValueHelpSearch"
+		confirm=".onBookSelected"
+		items="{
+			path: '/Books',
+			parameters: { $select: 'ID,title,author,available,copies' },
+			sorter: { path: 'title' }
+		}">
+		<StandardListItem
+			id="bookValueHelpItem"
+			core:require="{ formatMessage: 'sap/base/strings/formatMessage' }"
+			title="{title}"
+			description="{author}"
+			info="{ parts: ['i18n>availableCopies', 'available', 'copies'], formatter: 'formatMessage' }"
+			infoState="{= ${available} > 0 ? 'Success' : 'Error' }"
+			type="Active"/>
+	</SelectDialog>
+</core:FragmentDefinition>

@@ -1,0 +1,6 @@
+{
+  "name": "lending-loans",
+  "version": "1.0.0",
+  "description": "SAPUI5 freestyle app for the lending desk (served by cds watch from the CAP project root).",
+  "private": true
+}

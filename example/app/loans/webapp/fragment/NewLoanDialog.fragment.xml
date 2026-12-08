@@ -1,0 +1,59 @@
+<core:FragmentDefinition
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:form="sap.ui.layout.form">
+	<Dialog
+		id="newLoanDialog"
+		title="{i18n>newLoan}"
+		contentWidth="32rem"
+		afterClose=".onNewLoanDialogClosed">
+		<content>
+			<form:Form id="newLoanForm" editable="true">
+				<form:layout>
+					<form:ColumnLayout id="newLoanFormLayout" columnsM="1" columnsL="1" columnsXL="1"/>
+				</form:layout>
+				<form:formContainers>
+					<form:FormContainer id="newLoanFormContainer">
+						<form:formElements>
+							<form:FormElement id="memberElement" label="{i18n>member}">
+								<form:fields>
+									<Input
+										id="memberInput"
+										value="{newLoan>/memberName}"
+										placeholder="{i18n>selectMember}"
+										required="true"
+										showValueHelp="true"
+										liveChange=".onMemberTyped"
+										valueHelpRequest=".onMemberValueHelp"/>
+								</form:fields>
+							</form:FormElement>
+							<form:FormElement id="bookElement" label="{i18n>book}">
+								<form:fields>
+									<Input
+										id="bookInput"
+										value="{newLoan>/bookTitle}"
+										placeholder="{i18n>selectBook}"
+										required="true"
+										showValueHelp="true"
+										liveChange=".onBookTyped"
+										valueHelpRequest=".onBookValueHelp"/>
+								</form:fields>
+							</form:FormElement>
+						</form:formElements>
+					</form:FormContainer>
+				</form:formContainers>
+			</form:Form>
+		</content>
+		<beginButton>
+			<Button
+				id="lendButton"
+				text="{i18n>lend}"
+				type="Emphasized"
+				enabled="{= !!${newLoan>/memberId} &amp;&amp; !!${newLoan>/bookId} }"
+				press=".onConfirmNewLoan"/>
+		</beginButton>
+		<endButton>
+			<Button id="cancelNewLoanButton" text="{i18n>cancel}" press=".onCancelNewLoan"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,10 @@
+sap.ui.define(["sap/ui/core/UIComponent"], (UIComponent) => {
+	"use strict";
+
+	return UIComponent.extend("lending.loans.Component", {
+		metadata: {
+			manifest: "json",
+			interfaces: ["sap.ui.core.IAsyncContentCreation"]
+		}
+	});
+});

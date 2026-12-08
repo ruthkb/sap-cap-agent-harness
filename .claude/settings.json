@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-edited-file.mjs\"",
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run gates)",
+      "Bash(npm run check:model)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint:cds)",
+      "Bash(npm run lint:ui5)",
+      "Bash(npm test)",
+      "Bash(npm run test:ui)",
+      "Bash(npx cds compile:*)",
+      "mcp__cds-mcp__search_docs",
+      "mcp__cds-mcp__search_model",
+      "mcp__ui5__get_guidelines",
+      "mcp__ui5__get_api_reference",
+      "mcp__ui5__run_ui5_linter"
+    ],
+    "ask": [
+      "Bash(git commit:*)",
+      "Bash(npm install:*)",
+      "Bash(npm i:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "cds-mcp",
+    "ui5"
+  ]
+}

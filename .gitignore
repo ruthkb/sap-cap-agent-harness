@@ -1,0 +1,8 @@
+node_modules/
+.ui5-test-report/
+coverage/
+.nyc_output/
+*.log
+.DS_Store
+.env
+.cdsrc-private.json

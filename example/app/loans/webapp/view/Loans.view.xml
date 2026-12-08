@@ -1,0 +1,81 @@
+<mvc:View
+	controllerName="lending.loans.controller.Loans"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core"
+	core:require="{ EdmDate: 'sap/ui/model/odata/type/Date' }"
+	displayBlock="true">
+	<App id="app">
+		<Page id="page" title="{i18n>appTitle}">
+			<content>
+				<Table
+					id="loansTable"
+					growing="true"
+					growingThreshold="20"
+					noDataText="{i18n>noOpenLoans}"
+					items="{
+						path: '/Loans',
+						parameters: {
+							$expand: 'book($select=ID,title,author),member($select=ID,name)',
+							$filter: 'returnedAt eq null',
+							$orderby: 'dueDate',
+							$$updateGroupId: 'newLoan'
+						}
+					}">
+					<headerToolbar>
+						<OverflowToolbar id="loansToolbar">
+							<Title id="loansTitle" text="{i18n>openLoans}" level="H2"/>
+							<ToolbarSpacer id="loansSpacer"/>
+							<Button
+								id="newLoanButton"
+								text="{i18n>newLoan}"
+								icon="sap-icon://add"
+								type="Emphasized"
+								press=".onOpenNewLoan"/>
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column id="bookColumn">
+							<Text id="bookColumnHeader" text="{i18n>book}"/>
+						</Column>
+						<Column id="memberColumn" minScreenWidth="Tablet" demandPopin="true">
+							<Text id="memberColumnHeader" text="{i18n>member}"/>
+						</Column>
+						<Column id="dueColumn">
+							<Text id="dueColumnHeader" text="{i18n>dueDate}"/>
+						</Column>
+						<Column id="statusColumn">
+							<Text id="statusColumnHeader" text="{i18n>status}"/>
+						</Column>
+						<Column id="actionColumn" hAlign="End">
+							<Text id="actionColumnHeader" text="{i18n>actions}"/>
+						</Column>
+					</columns>
+					<items>
+						<ColumnListItem id="loanItem">
+							<cells>
+								<ObjectIdentifier id="bookCell" title="{book/title}" text="{book/author}"/>
+								<Text id="memberCell" text="{member/name}"/>
+								<Text
+									id="dueCell"
+									text="{
+										path: 'dueDate',
+										type: 'EdmDate',
+										formatOptions: { style: 'medium' }
+									}"/>
+								<ObjectStatus
+									id="statusCell"
+									text="{ path: 'dueDate', targetType: 'any', formatter: '.formatter.dueText' }"
+									state="{ path: 'isOverdue', targetType: 'any', formatter: '.formatter.dueState' }"/>
+								<Button
+									id="returnButton"
+									text="{i18n>returnBook}"
+									press=".onReturnBook"/>
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+			</content>
+		</Page>
+	</App>
+</mvc:View>

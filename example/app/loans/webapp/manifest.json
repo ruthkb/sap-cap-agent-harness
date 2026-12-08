@@ -1,0 +1,70 @@
+{
+	"_version": "2.0.0",
+	"sap.app": {
+		"id": "lending.loans",
+		"type": "application",
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"i18n": {
+			"bundleName": "lending.loans.i18n.i18n",
+			"supportedLocales": ["", "pt"],
+			"fallbackLocale": ""
+		},
+		"dataSources": {
+			"mainService": {
+				"uri": "/odata/v4/library/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "4.0"
+				}
+			}
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"dependencies": {
+			"minUI5Version": "1.148.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "lending.loans.i18n.i18n",
+					"supportedLocales": ["", "pt"],
+					"fallbackLocale": ""
+				}
+			},
+			"": {
+				"dataSource": "mainService",
+				"preload": true,
+				"settings": {
+					"operationMode": "Server"
+				}
+			}
+		},
+		"rootView": {
+			"viewName": "lending.loans.view.Loans",
+			"type": "XML",
+			"id": "loans"
+		}
+	}
+}
